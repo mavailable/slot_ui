@@ -1,0 +1,19 @@
+{
+  "waiting_credit": "Scan a tag",
+  "waiting_player_start": "Press START",
+  "credit_label": "Credit",
+  "timer_label": "Time left",
+  "insufficient_credit": "Not enough credit",
+  "locks_unavailable": "Lock unavailable",
+  "win": "Win!",
+  "lose": "Lose",
+  "start_button": "START",
+  "debug_title": "Debug",
+  "time_left": "Time left",
+  "lock_unavailable": "Lock unavailable",
+  "insufficient": "Not enough credit",
+  "reel_locked": "Locked",
+  "scan_tag": "Scan a tag",
+  "press_start": "Press START",
+  "no_credit": "No credit"
+}

@@ -1,0 +1,19 @@
+{
+  "waiting_credit": "Scanne un badge",
+  "waiting_player_start": "Appuie sur START",
+  "credit_label": "Crédit",
+  "timer_label": "Temps restant",
+  "insufficient_credit": "Crédit insuffisant",
+  "locks_unavailable": "Lock indisponible",
+  "win": "Gagné !",
+  "lose": "Perdu",
+  "start_button": "START",
+  "debug_title": "Débogage",
+  "time_left": "Temps restant",
+  "lock_unavailable": "Lock indisponible",
+  "insufficient": "Crédit insuffisant",
+  "reel_locked": "Verrouillé",
+  "scan_tag": "Scanne un badge",
+  "press_start": "Appuie sur START",
+  "no_credit": "Pas de crédit"
+}

@@ -1,0 +1,268 @@
+/*
+ * Global styles for the slot machine UI.
+ *
+ * The kiosk runs at a fixed resolution (1920×1080) so we don't need
+ * to account for responsive layouts.  All elements are sized
+ * relative to the viewport.  Colors are kept dark to emulate a
+ * casino environment with subtle highlights.
+ */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: sans-serif;
+  background-color: #111;
+  color: #eee;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.app-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/* HUD styling */
+.hud {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.credit-display,
+.timer-display {
+  font-size: 2rem;
+}
+
+.start-button {
+  padding: 10px 20px;
+  font-size: 2rem;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  cursor: pointer;
+  background-color: #333;
+  color: #fff;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.start-button:hover {
+  background-color: #444;
+}
+
+.start-button.disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Reels styling */
+.reels-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  height: 60%;
+}
+
+.reel {
+  width: 18%;
+  height: 100%;
+  border: 2px solid #444;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-shadow: inset 0 0 5px #000;
+}
+
+.reel.locked {
+  box-shadow: 0 0 10px 2px #f80;
+}
+
+.reel-symbol {
+  font-size: 4rem;
+  height: 33.3333%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+/* LED strip preview animations */
+.led-strip {
+  height: 10px;
+  width: 100%;
+  margin-top: 20px;
+  background-color: #444;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.led-strip.breathe {
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.led-strip.pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.led-strip.chase {
+  background: linear-gradient(90deg, #0f0 0%, #444 50%, #0f0 100%);
+  background-size: 200% 100%;
+  animation: chase 2s linear infinite;
+}
+
+@keyframes chase {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.led-strip.confetti {
+  animation: confetti 0.5s steps(2) infinite;
+}
+
+@keyframes confetti {
+  0% {
+    background-color: #0f0;
+  }
+  50% {
+    background-color: #ff0;
+  }
+  100% {
+    background-color: #0f0;
+  }
+}
+
+.led-strip.flash-dim {
+  animation: flash-dim 0.8s ease-in-out infinite;
+}
+
+@keyframes flash-dim {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Overlay for win/lose */
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 4rem;
+  z-index: 100;
+  text-align: center;
+}
+
+.overlay.win {
+  color: #0f0;
+}
+
+.overlay.lose {
+  color: #f00;
+}
+
+/* Debug panel styling */
+.debug-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 320px;
+  max-height: 100%;
+  overflow-y: auto;
+  background-color: rgba(0, 0, 0, 0.92);
+  color: #fff;
+  padding: 10px;
+  font-size: 0.8rem;
+  z-index: 150;
+  border-left: 1px solid #333;
+}
+
+.debug-panel h2 {
+  margin: 0 0 10px 0;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.debug-panel .logs {
+  margin-top: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  border-top: 1px solid #333;
+  padding-top: 5px;
+}
+
+/* Error toast styling */
+.toast {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.8);
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 1.2rem;
+  z-index: 200;
+  pointer-events: none;
+}
